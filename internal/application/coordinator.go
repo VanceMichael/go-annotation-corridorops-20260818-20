@@ -59,25 +59,19 @@ var evaluators = map[string]func(policy.Context) (policy.Result, error){
 	"PlanCanClose":                      policy.EvaluatePlanCanClose,
 	"IdempotencyScopeMatches":           policy.EvaluateIdempotencyScopeMatches,
 	"OptimisticVersionMatches":          policy.EvaluateOptimisticVersionMatches,
-	"OutboxRetryIsDue": func(ctx policy.Context) (policy.Result, error) {
-		result, err := policy.EvaluateOutboxRetryIsDue(ctx)
-		if err != nil {
-			return policy.Result{}, err
-		}
-		return result, nil
-	},
-	"RetryDoesNotRepeatCommittedStep": policy.EvaluateRetryDoesNotRepeatCommittedStep,
-	"QueryFilterAndCountMatch":        policy.EvaluateQueryFilterAndCountMatch,
-	"BatchReportsPartialFailure":      policy.EvaluateBatchReportsPartialFailure,
-	"AuditBelongsToTransaction":       policy.EvaluateAuditBelongsToTransaction,
-	"AuditSequenceIsStable":           policy.EvaluateAuditSequenceIsStable,
-	"TenantBoundaryIsPreserved":       policy.EvaluateTenantBoundaryIsPreserved,
-	"ContextDeadlineIsForwarded":      policy.EvaluateContextDeadlineIsForwarded,
-	"RepositoryResultIsIsolated":      policy.EvaluateRepositoryResultIsIsolated,
-	"RecoveredMetadataIsInitialized":  policy.EvaluateRecoveredMetadataIsInitialized,
-	"WorkerStopsOnCancellation":       policy.EvaluateWorkerStopsOnCancellation,
-	"ResourceReleaseIsReported":       policy.EvaluateResourceReleaseIsReported,
-	"DeploymentPriorityIsStable":      policy.EvaluateDeploymentPriorityIsStable,
+	"OutboxRetryIsDue":                  policy.EvaluateOutboxRetryIsDue,
+	"RetryDoesNotRepeatCommittedStep":   policy.EvaluateRetryDoesNotRepeatCommittedStep,
+	"QueryFilterAndCountMatch":          policy.EvaluateQueryFilterAndCountMatch,
+	"BatchReportsPartialFailure":        policy.EvaluateBatchReportsPartialFailure,
+	"AuditBelongsToTransaction":         policy.EvaluateAuditBelongsToTransaction,
+	"AuditSequenceIsStable":             policy.EvaluateAuditSequenceIsStable,
+	"TenantBoundaryIsPreserved":         policy.EvaluateTenantBoundaryIsPreserved,
+	"ContextDeadlineIsForwarded":        policy.EvaluateContextDeadlineIsForwarded,
+	"RepositoryResultIsIsolated":        policy.EvaluateRepositoryResultIsIsolated,
+	"RecoveredMetadataIsInitialized":    policy.EvaluateRecoveredMetadataIsInitialized,
+	"WorkerStopsOnCancellation":         policy.EvaluateWorkerStopsOnCancellation,
+	"ResourceReleaseIsReported":         policy.EvaluateResourceReleaseIsReported,
+	"DeploymentPriorityIsStable":        policy.EvaluateDeploymentPriorityIsStable,
 }
 
 func Rules() []string {
